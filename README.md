@@ -1,6 +1,6 @@
 # E-Shop
 
-A web shop for PC components and peripherals. Spring Boot REST backend and React frontend in one repository.
+A web shop for PC components
 
 ## Tech stack
 
