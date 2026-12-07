@@ -39,6 +39,10 @@ docker compose up --build
 - API docs: http://localhost:8080/swagger-ui.html
 - Demo admin: `admin@example.com` / `admin123`
 
+**To shop, register a new account on the site:** click the login icon in the header, then "Register".
+The admin is a staff account: it manages products in the admin panel, but has no cart, addresses or orders.
+Payment is simulated, so no real money is involved; about 1 in 5 payments is declined on purpose, and you can retry.
+
 The RSA key pair that signs the JWTs is generated automatically on the first start and kept in a Docker volume.
 Stop with `docker compose down`. Add `-v` to also delete the database and the keys.
 
