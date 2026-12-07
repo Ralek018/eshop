@@ -1,0 +1,58 @@
+services:
+  keys:
+    image: alpine:3
+    volumes:
+      - rsa-keys:/keys
+    command:
+      - sh
+      - -c
+      - |
+        set -e
+        if [ -f /keys/private_pkcs8.pem ]; then
+          exit 0
+        fi
+        apk add --no-cache openssl
+        openssl genrsa -out /keys/keypair.pem 2048
+        openssl rsa -in /keys/keypair.pem -pubout -out /keys/public.pem
+        openssl pkcs8 -topk8 -inform PEM -outform PEM -nocrypt -in /keys/keypair.pem -out /keys/private_pkcs8.pem
+
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: eshop_db
+      POSTGRES_USER: ${ESHOP_USERNAME:-eshop}
+      POSTGRES_PASSWORD: ${ESHOP_PASSWORD:-eshop}
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "localhost", "-U", "${ESHOP_USERNAME:-eshop}", "-d", "eshop_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  backend:
+    build: ./eshop_backend
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://db:5432/eshop_db
+      ESHOP_USERNAME: ${ESHOP_USERNAME:-eshop}
+      ESHOP_PASSWORD: ${ESHOP_PASSWORD:-eshop}
+      RSA_PUBLIC_KEY: file:/keys/public.pem
+      RSA_PRIVATE_KEY: file:/keys/private_pkcs8.pem
+    volumes:
+      - rsa-keys:/keys:ro
+    ports:
+      - "8080:8080"
+    depends_on:
+      keys:
+        condition: service_completed_successfully
+      db:
+        condition: service_healthy
+
+  frontend:
+    build: ./eshop_frontend
+    ports:
+      - "5173:5173"
+
+volumes:
+  db-data:
+  rsa-keys:

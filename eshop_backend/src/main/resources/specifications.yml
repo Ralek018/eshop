@@ -1,0 +1,187 @@
+eshop:
+  filters:
+
+    MONITOR:
+      - { key: refreshRate, kind: NUMBER, unit: Hz }
+      - { key: responseTime, kind: NUMBER, unit: ms }
+      - { key: resolution, kind: TEXT }
+      - { key: aspectRatio, kind: TEXT }
+      - { key: panel, kind: TEXT }
+      - { key: diagonal, kind: NUMBER, unit: inch }
+
+    GPU:
+      - { key: gpu, kind: TEXT }
+      - { key: memorySize, kind: NUMBER, unit: GB }
+      - { key: memoryType, kind: TEXT }
+      - { key: cooler, kind: TEXT }
+      - { key: cudaCores, kind: NUMBER }
+      - { key: wattage, kind: NUMBER, unit: W }
+
+    DESKTOP_PC:
+      - { key: cpuType, kind: TEXT }
+      - { key: operatingSystem, kind: TEXT }
+      - { key: gpuType, kind: TEXT }
+      - { key: memoryType, kind: TEXT }
+      - { key: memoryCapacity, kind: NUMBER, unit: GB }
+      - { key: ssd, kind: NUMBER, unit: GB }
+      - { key: hdd, kind: NUMBER, unit: GB }
+
+    LAPTOP:
+      - { key: keyboardType, kind: TEXT }
+      - { key: diagonal, kind: NUMBER, unit: inch }
+      - { key: ram, kind: NUMBER, unit: GB }
+      - { key: cpuType, kind: TEXT }
+      - { key: gpuType, kind: TEXT }
+      - { key: batteryCapacity, kind: NUMBER, unit: Wh }
+      - { key: ssd, kind: NUMBER, unit: GB }
+      - { key: refreshRate, kind: NUMBER, unit: Hz }
+      - { key: resolution, kind: TEXT }
+      - { key: panel, kind: TEXT }
+      - { key: operatingSystem, kind: TEXT }
+      - { key: gaming, kind: BOOLEAN }
+
+    MOBILE_PHONE:
+      - { key: displaySize, kind: NUMBER, unit: inch }
+      - { key: ram, kind: NUMBER, unit: GB }
+      - { key: storage, kind: NUMBER, unit: GB }
+      - { key: frontCamera, kind: NUMBER, unit: MP }
+      - { key: rearCamera, kind: NUMBER, unit: MP }
+      - { key: operatingSystem, kind: TEXT }
+      - { key: panel, kind: TEXT }
+
+    CPU:
+      - { key: cores, kind: NUMBER }
+      - { key: integratedGraphics, kind: TEXT }
+      - { key: l2CacheMemory, kind: NUMBER, unit: MB }
+      - { key: l3CacheMemory, kind: NUMBER, unit: MB }
+      - { key: cooler, kind: BOOLEAN }
+      - { key: operatingFrequency, kind: NUMBER, unit: GHz }
+      - { key: threads, kind: NUMBER }
+      - { key: turboFrequency, kind: NUMBER, unit: GHz }
+      - { key: gaming, kind: BOOLEAN }
+
+    PC_CASE:
+      - { key: type, kind: TEXT }
+      - { key: material, kind: TEXT }
+      - { key: rgb, kind: BOOLEAN }
+      - { key: maxGpuLength, kind: NUMBER, unit: mm }
+      - { key: maxCpuCoolerHeight, kind: NUMBER, unit: mm }
+      - { key: withPowerSupply, kind: BOOLEAN }
+      - { key: fans, kind: BOOLEAN }
+
+    MICE:
+      - { key: type, kind: TEXT }
+      - { key: dpiSpeed, kind: NUMBER, unit: DPI }
+      - { key: gaming, kind: BOOLEAN }
+      - { key: buttons, kind: NUMBER }
+      - { key: numberOfClicks, kind: NUMBER }
+      - { key: silent, kind: BOOLEAN }
+      - { key: shape, kind: TEXT }
+
+    KEYBOARD:
+      - { key: type, kind: TEXT }
+      - { key: keySwitch, kind: TEXT }
+      - { key: mechanical, kind: BOOLEAN }
+      - { key: size, kind: TEXT }
+
+    PSU:
+      - { key: type, kind: TEXT }
+      - { key: energyEfficiency, kind: TEXT }
+      - { key: maximumPower, kind: NUMBER, unit: W }
+      - { key: size, kind: TEXT }
+      - { key: modular, kind: TEXT }
+
+    RAM:
+      - { key: type, kind: TEXT }
+      - { key: capacity, kind: NUMBER, unit: GB }
+      - { key: latency, kind: TEXT }
+      - { key: maxFrequency, kind: NUMBER, unit: MHz }
+      - { key: voltage, kind: NUMBER, unit: V }
+
+    HEADSET:
+      - { key: type, kind: TEXT }
+      - { key: wireless, kind: BOOLEAN}
+      - { key: connector, kind: TEXT }
+      - { key: noiseCancelling, kind: BOOLEAN }
+      - { key: microphone, kind: BOOLEAN }
+
+    HDD:
+      - { key: rpm, kind: NUMBER, unit: RPM }
+      - { key: capacity, kind: NUMBER, unit: GB }
+
+    SSD:
+      - { key: readingSpeed, kind: NUMBER, unit: MB/s }
+      - { key: writingSpeed, kind: NUMBER, unit: MB/s }
+      - { key: capacity, kind: NUMBER, unit: GB }
+      - { key: interface, kind: TEXT }
+      - { key: protocol, kind: TEXT }
+
+    MOTHERBOARD:
+      - { key: m2Slots, kind: NUMBER }
+      - { key: pcieSlots, kind: NUMBER }
+      - { key: ramSlots, kind: NUMBER }
+      - { key: sataSlots, kind: NUMBER }
+      - { key: chipset, kind: TEXT }
+      - { key: memorySupported, kind: TEXT }
+      - { key: cpuType, kind: TEXT }
+      - { key: wifi, kind: BOOLEAN}
+
+    FANS_COOLERS:
+      - { key: tdp, kind: NUMBER, unit: W }
+      - { key: type, kind: TEXT }
+      - { key: fanSize, kind: NUMBER, unit: mm }
+      - { key: rgb, kind: BOOLEAN }
+      - { key: powerConnector, kind: TEXT }
+
+    TABLET:
+      - { key: resolution, kind: TEXT }
+      - { key: panel, kind: TEXT }
+      - { key: ram, kind: NUMBER, unit: GB }
+      - { key: storage, kind: NUMBER, unit: GB }
+      - { key: batteryCapacity, kind: NUMBER, unit: mAh }
+      - { key: gps, kind: BOOLEAN }
+
+    TV:
+      - { key: diagonal, kind: NUMBER, unit: inch }
+      - { key: resolution, kind: TEXT }
+      - { key: refreshRate, kind: NUMBER, unit: hz }
+      - { key: panel, kind: TEXT }
+      - { key: operatingSystem, kind: TEXT }
+      - { key: hdmiPorts, kind: NUMBER }
+
+    SPEAKERS:
+      - { key: type, kind: TEXT }
+      - { key: power, kind: NUMBER, unit: W }
+      - { key: port, kind: BOOLEAN }
+      - { key: reach, kind: TEXT }
+      - { key: usb, kind: BOOLEAN }
+      - { key: usbc, kind: BOOLEAN }
+      - { key: soundSystem, kind: TEXT }
+
+    CABLES:
+      - { key: type, kind : TEXT }
+      - { key: length, kind: NUMBER, unit: m }
+
+    PRINTERS:
+      - { key: type, kind: TEXT }
+      - { key: printColor, kind: TEXT }
+      - { key: printingSpeed, kind: NUMBER, unit: page/min }
+      - { key: layer, kind: NUMBER, unit: mm }
+      - { key: fax, kind: BOOLEAN }
+      - { key: doublePrint, kind: BOOLEAN }
+      - { key: format, kind: TEXT }
+
+    SCANNERS:
+      - { key: connection, kind: TEXT }
+      - { key: supportedOS, kind: TEXT }
+      - { key: scanSpeed, kind: NUMBER, unit: scan/s }
+      - { key: format, kind: TEXT }
+      - { key: scanTechnology, kind: TEXT }
+      - { key: sensorType, kind: TEXT }
+
+    NONE: []
+
+
+
+
+

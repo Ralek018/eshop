@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="800" viewBox="0 0 800 800">
+  <rect width="800" height="800" fill="#F3F4F6"/>
+  <g fill="none" stroke="#9CA3AF" stroke-width="14" stroke-linejoin="round" stroke-linecap="round">
+    <!-- box: top face -->
+    <path d="M400 230 L560 310 L400 390 L240 310 Z"/>
+    <!-- left face -->
+    <path d="M240 310 L240 490 L400 570 L400 390"/>
+    <!-- right face -->
+    <path d="M560 310 L560 490 L400 570"/>
+    <!-- tape stripe -->
+    <path d="M320 270 L480 350 L480 420"/>
+  </g>
+  <text x="400" y="650" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="36" fill="#9CA3AF">No image available</text>
+</svg>
